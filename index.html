@@ -1,11 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planiter App</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planiter - No frills trip planner. Free, offline travel planning app. No account required, no ads, works 100% offline. Simple itinerary planning for iOS.">
+    <meta name="keywords" content="trip planner, travel planner, offline travel app, free trip planner, itinerary planner, travel itinerary, simple travel app, no account travel planner">
+    <meta property="og:title" content="Planiter - No Frills Trip Planner">
+    <meta property="og:description" content="Simple travel planning without the bloat. Free, offline, and no account required.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Planiter - No Frills Trip Planner | Free Offline Travel App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #30B0C7 0%, #fdfdfd 100%);
+            min-height: 100vh;
+            padding-top: 200px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .header-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px 20px 20px 20px;
+        }
+        
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .title-text {
+            text-align: left;
+        }
+        
+        h1 {
+            font-size: 3em;
+            font-weight: 700;
+            margin: 0;
+            color: #333;
+            line-height: 1;
+        }
+        
+        .tagline {
+            font-size: 1.2em;
+            margin: 5px 0 0 0;
+            color: #666;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+            margin: 60px 0;
+        }
+        
+        .features-column {
+            flex: 1;
+        }
+        
+        .images-column {
+            flex: 1;
+            position: sticky;
+            top: 220px;
+        }
+        
+        .hero-images {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .main-image {
+            width: 100%;
+            max-height: 600px;
+            object-fit: contain;
+            border-radius: 20px;
+            display: block;
+        }
+        
+        .overlay-image {
+            position: absolute;
+            bottom: 20px;
+            right: 0px;
+            width: 40%;
+            max-height: 280px;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 0 0 20px 0;
+        }
+        
+        .cta-button img {
+            height: 60px;
+            width: auto;
+            transition: transform 0.2s;
+        }
+        
+        .cta-button:hover img {
+            transform: scale(1.05);
+        }
+        
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .feature h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #30B0C7;
+        }
+        
+        .feature p {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+        
+        .about {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .about h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .about p {
+            font-size: 1.15em;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            color: #333;
+            position: relative;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer p {
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 140px;
+            }
+            
+            .header-title {
+                padding: 20px 20px 15px 20px;
+                gap: 15px;
+            }
+            
+            .app-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .tagline {
+                font-size: 1em;
+            }
+            
+            .content-wrapper {
+                flex-direction: column-reverse;
+                gap: 40px;
+                margin: 40px 0;
+            }
+            
+            .images-column {
+                position: static;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-images {
+                padding: 0 10px;
+            }
+            
+            .main-image {
+                max-height: 450px;
+            }
+            
+            .overlay-image {
+                width: 35%;
+                max-height: 200px;
+                bottom: -15px;
+                right: 10px;
+            }
+            
+            main {
+                padding: 40px 20px;
+                margin: 10px;
+            }
+            
+            .features {
+                gap: 20px;
+            }
+            
+            .cta-button img {
+                height: 50px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <h1>Planiter App</h1>
+    <header>
+        <div class="header-title">
+            <img src="icon.png" alt="Planiter Icon" class="app-icon">
+            <div class="title-text">
+                <h1>Planiter</h1>
+                <p class="tagline">No Frills Trip Planner</p>
+            </div>
+        </div>
+        
+        <a href="#" class="cta-button">
+          <img src="download-app-store.svg" alt="Download Plainter on the App Store">
+        </a>
+    </header>
+    
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="features-column">
+                <section class="features">
+                    <article class="feature">
+                        <div class="feature-icon">🚫</div>
+                        <h2>No Account Required</h2>
+                        <p>Open and start planning immediately. No sign-ups, no forms, no hassle.</p>
+                    </article>
+                    
+                    <article class="feature">
+                        <div class="feature-icon">✈️</div>
+                        <h2>Works 100% Offline</h2>
+                        <p>Plan on the plane, use abroad without data. No internet needed, ever.</p>
+                    </article>
+                    
+                    <article class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <h2>Fast & Reliable</h2>
+                        <p>Opens instantly. No lag, no crashes, no loading screens.</p>
+                    </article>
+                    
+                    <article class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <h2>Simple Interface</h2>
+                        <p>Only what you need. Create trips and daily itineraries without the clutter.</p>
+                    </article>
+                    
+                    <article class="feature">
+                        <div class="feature-icon">🔒</div>
+                        <h2>Truly Private</h2>
+                        <p>Your trips stay on your device. Optional backup to your own iCloud Drive.</p>
+                    </article>
+                    
+                    <article class="feature">
+                        <div class="feature-icon">💚</div>
+                        <h2>Free Forever</h2>
+                        <p>No ads, no subscriptions, no paywalls. Completely free.</p>
+                    </article>
+                </section>
+            </div>
+            
+            <div class="images-column">
+                <div class="hero-images">
+                    <img src="ipad.png" alt="Planiter iPad App" class="main-image">
+                    <img src="iphone.png" alt="Planiter iPhone App" class="overlay-image">
+                </div>
+            </div>
+        </div>
+        
+        <main>
+            <section class="about">
+                <h2>Trip Planning Without the Bloat</h2>
+                <p>While other travel apps add endless features and complexity, Planiter does one thing well: helps you organize your trips without getting in the way.</p>
+                <p>Create trips with a title, destination, and dates. Add your daily itinerary with times and descriptions. That's it.</p>
+                <p>Simple travel planning done right.</p>
+            </section>
+        </main>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Fabio Mignogna. All rights reserved.</p>
+    </footer>
 </body>
 </html>
