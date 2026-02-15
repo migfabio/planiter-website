@@ -126,13 +126,13 @@
         <header>
             <h1>Informativa sulla Privacy</h1>
             <div class="app-name">Planiter</div>
-            <p class="last-updated">Ultimo aggiornamento: 11 ottobre 2025</p>
+            <p class="last-updated">Ultimo aggiornamento: 15 febbraio 2026</p>
         </header>
 
         <main>
             <h2>Introduzione</h2>
             <p>Planiter ("noi", "nostro" o "ci") si impegna a proteggere la tua privacy. Questa Informativa sulla Privacy spiega come raccogliamo, utilizziamo e proteggiamo le informazioni quando utilizzi la nostra applicazione mobile per iOS.</p>
-            <p>Planiter è progettata per essere rispettosa della privacy. L'app funziona offline e non richiede account utente o autenticazione. Raccogliamo solo informazioni tecniche minime necessarie per migliorare le funzionalità dell'app e l'esperienza utente.</p>
+            <p>Planiter è progettata per essere rispettosa della privacy. L'app funziona principalmente offline e non richiede la creazione di un account personale. Quando utilizzi la funzionalità di collaborazione opzionale, i dati del viaggio vengono archiviati sui server Firebase per poterli condividere con altri. Raccogliamo solo informazioni tecniche minime necessarie per migliorare le funzionalità dell'app e l'esperienza utente.</p>
 
             <h2>Informazioni che Raccogliamo</h2>
             
@@ -202,6 +202,16 @@
                 <li>Quando voti le richieste di funzionalità tramite Sidetrack, le informazioni vengono raccolte secondo l'<a href="https://roadmap.sidetrack.app/privacy" target="_blank" rel="noopener">Informativa sulla Privacy di Sidetrack</a></li>
             </ul>
 
+            <h3>Collaborazione (Firebase)</h3>
+            <p>Quando utilizzi la funzionalità di collaborazione per condividere un viaggio con altri:</p>
+            <ul>
+                <li>Viene creato automaticamente un account anonimo su Firebase Authentication — non sono richiesti email, nome o informazioni personali</li>
+                <li>I dati del viaggio vengono archiviati su Firebase Firestore per consentire l'accesso ai collaboratori</li>
+                <li>I dati del viaggio archiviati su Firestore includono destinazioni, dettagli dell'itinerario e qualsiasi contenuto aggiunto al viaggio condiviso</li>
+                <li>Non colleghiamo il tuo account anonimo ad alcuna identità personale</li>
+                <li>Se non utilizzi la collaborazione, i dati del viaggio rimangono interamente sul tuo dispositivo</li>
+            </ul>
+
             <h3>Backup iCloud Opzionale</h3>
             <p>Se scegli di abilitare il backup iCloud:</p>
             <ul>
@@ -227,7 +237,7 @@
                 <li>Vendere le tue informazioni a terze parti</li>
                 <li>Utilizzare le tue informazioni per scopi pubblicitari</li>
                 <li>Tracciarti su altre app o siti web</li>
-                <li>Creare profili utente o account</li>
+                <li>Creare profili utente personali o richiedere la registrazione di un account</li>
             </ul>
 
             <h2>Privacy dei Minori</h2>
@@ -252,6 +262,8 @@
                 <li><strong>Dati analitici:</strong> Conservati secondo le politiche di conservazione predefinite di Google Analytics</li>
                 <li><strong>Segnalazioni di crash:</strong> Conservate secondo le politiche di conservazione predefinite di Firebase Crashlytics</li>
                 <li><strong>Messaggi di supporto (Crisp Chat):</strong> Conservati per scopi di assistenza clienti, la durata varia in base alla necessità</li>
+                <li><strong>Dati di collaborazione:</strong> Archiviati su Firebase Firestore finché il viaggio condiviso esiste; eliminati quando il viaggio viene rimosso da tutti i collaboratori</li>
+                <li><strong>Account anonimi:</strong> Gli account anonimi Firebase vengono conservati finché la funzionalità di collaborazione è in uso</li>
                 <li><strong>Backup iCloud:</strong> Controllati interamente da te e memorizzati nel tuo account iCloud personale</li>
             </ul>
 
@@ -260,7 +272,7 @@
             <ul>
                 <li><strong>Google Analytics</strong> - <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Informativa sulla Privacy</a></li>
                 <li><strong>Google Forms</strong> - <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Informativa sulla Privacy</a></li>
-                <li><strong>Firebase (Crashlytics, Firestore, Remote Config)</strong> - <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Informativa sulla Privacy</a></li>
+                <li><strong>Firebase (Authentication, Crashlytics, Firestore, Remote Config)</strong> - <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Informativa sulla Privacy</a></li>
                 <li><strong>Crisp Chat</strong> - <a href="https://crisp.chat/en/privacy/" target="_blank" rel="noopener">Informativa sulla Privacy</a></li>
                 <li><strong>Roadmap Sidetrack</strong> - <a href="https://roadmap.sidetrack.app/privacy" target="_blank" rel="noopener">Informativa sulla Privacy</a></li>
                 <li><strong>Apple iCloud</strong> (opzionale) - <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Informativa sulla Privacy</a></li>
@@ -280,6 +292,9 @@
             
             <p><strong>Disattivazione dell'Analisi:</strong><br>
             Poiché la nostra raccolta di analisi è minima e anonima, non forniamo un meccanismo di disattivazione all'interno dell'app. Tuttavia, puoi utilizzare le impostazioni di iOS per limitare il tracciamento pubblicitario, che potrebbe influire su parte della raccolta di analisi.</p>
+
+            <p><strong>Dati di Collaborazione:</strong><br>
+            Sei tu a scegliere se condividere un viaggio. Se interrompi la condivisione, i dati del viaggio vengono rimossi dai server Firebase. Puoi richiedere l'eliminazione del tuo account anonimo contattandoci.</p>
 
             <p><strong>Backup iCloud:</strong><br>
             Puoi abilitare o disabilitare il backup iCloud in qualsiasi momento tramite le impostazioni dell'app.</p>
