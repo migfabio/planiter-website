@@ -10,355 +10,656 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <title>Planiter - No Frills Trip Planner | Free Offline Travel App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --cream: #FAF6F1;
+            --ink: #1a1a2e;
+            --teal: #30B0C7;
+            --teal-dark: #268a9c;
+            --terracotta: #D4654A;
+            --sand: #E8DFD3;
+            --muted: #7a7572;
+            --card-bg: #FFFFFF;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #30B0C7 0%, #fdfdfd 100%);
-            min-height: 100vh;
-            padding-top: 200px;
-            margin: 0;
+            color: var(--ink);
+            background: var(--cream);
+            overflow-x: hidden;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+
+        /* ── Dot grid texture ── */
+        .dot-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, var(--sand) 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: 0.45;
         }
-        
-        header {
+
+        /* ── Nav ── */
+        nav {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            text-align: center;
-            background: white;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            z-index: 1000;
-        }
-        
-        .header-title {
+            z-index: 100;
+            padding: 20px 40px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 20px;
-            padding: 30px 20px 20px 20px;
+            justify-content: space-between;
+            background: rgba(250, 246, 241, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26, 26, 46, 0.06);
+            transition: box-shadow 0.3s;
         }
-        
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 18px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-        
-        .title-text {
-            text-align: left;
-        }
-        
-        h1 {
-            font-size: 3em;
-            font-weight: 700;
-            margin: 0;
-            color: #333;
-            line-height: 1;
-        }
-        
-        .tagline {
-            font-size: 1.2em;
-            margin: 5px 0 0 0;
-            color: #666;
-        }
-        
-        .content-wrapper {
+
+        .nav-brand {
             display: flex;
-            gap: 60px;
-            align-items: flex-start;
-            margin: 60px 0;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--ink);
         }
-        
-        .features-column {
-            flex: 1;
+
+        .nav-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
-        
-        .images-column {
-            flex: 1;
-            position: sticky;
-            top: 220px;
+
+        .nav-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
         }
-        
-        .hero-images {
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: var(--ink);
+            color: var(--cream);
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 100px;
+            transition: transform 0.2s, background 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.03);
+            background: var(--teal-dark);
+        }
+
+        .nav-cta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ── Hero ── */
+        .hero {
             position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 40px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            flex: 1.2;
+            max-width: 680px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--teal-dark);
+            margin-bottom: 28px;
+            animation: fadeSlideUp 0.8s ease both;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--teal);
+            border-radius: 2px;
+        }
+
+        .hero-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3.2rem, 7vw, 5.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 28px;
+            animation: fadeSlideUp 0.8s ease 0.1s both;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--teal-dark);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 480px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeSlideUp 0.8s ease 0.2s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: fadeSlideUp 0.8s ease 0.3s both;
+        }
+
+        .app-store-badge {
+            transition: transform 0.2s;
+        }
+
+        .app-store-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .app-store-badge img {
+            height: 54px;
+            width: auto;
+        }
+
+        .hero-hint {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-devices {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeSlideUp 1s ease 0.4s both;
+        }
+
+        .device-ipad {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            filter: drop-shadow(0 30px 60px rgba(26,26,46,0.15))
+                    drop-shadow(0 10px 20px rgba(26,26,46,0.08));
+        }
+
+        .device-iphone {
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            width: 35%;
+            max-width: 180px;
+            border-radius: 12px;
+            filter: drop-shadow(0 20px 40px rgba(26,26,46,0.18))
+                    drop-shadow(0 8px 16px rgba(26,26,46,0.1));
+        }
+
+        /* ── Divider ── */
+        .section-divider {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-divider hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--sand), var(--terracotta), var(--sand), transparent);
+        }
+
+        /* ── Features ── */
+        .features-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 40px;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .features-header h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .features-header p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            font-weight: 300;
             max-width: 500px;
             margin: 0 auto;
         }
-        
-        .main-image {
-            width: 100%;
-            max-height: 600px;
-            object-fit: contain;
-            border-radius: 20px;
-            display: block;
-        }
-        
-        .overlay-image {
-            position: absolute;
-            bottom: 20px;
-            right: 0px;
-            width: 40%;
-            max-height: 280px;
-            object-fit: contain;
-            border-radius: 15px;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            padding: 0 0 20px 0;
-        }
-        
-        .cta-button img {
-            height: 60px;
-            width: auto;
-            transition: transform 0.2s;
-        }
-        
-        .cta-button:hover img {
-            transform: scale(1.05);
-        }
-        
-        main {
-            background: white;
-            border-radius: 20px;
-            padding: 60px 40px;
-            margin: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-        
-        .features {
+
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
         }
-        
-        .feature {
-            text-align: center;
-            background: white;
-            padding: 30px 20px;
-            border-radius: 12px;
-            border: 1px solid #e0e0e0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .feature:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-        }
-        
-        .feature-icon {
-            font-size: 3em;
-            margin-bottom: 15px;
-        }
-        
-        .feature h2 {
-            font-size: 1.5em;
-            margin-bottom: 10px;
-            color: #30B0C7;
-        }
-        
-        .feature p {
-            color: #555;
-            font-size: 1.05em;
-            line-height: 1.6;
-        }
-        
-        .about {
-            text-align: center;
-            margin: 60px 0;
-            padding: 40px 20px;
-            background: #f8f9fa;
-            border-radius: 15px;
-        }
-        
-        .about h2 {
-            font-size: 2em;
-            margin-bottom: 20px;
-            color: #333;
-        }
-        
-        .about p {
-            font-size: 1.15em;
-            color: #666;
-            max-width: 800px;
-            margin: 0 auto 20px;
-        }
-        
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: white;
-            color: #333;
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(26,26,46,0.06);
+            border-radius: 20px;
+            padding: 40px 32px;
+            transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
             left: 0;
             right: 0;
-            width: 100vw;
-            margin-left: calc(-50vw + 50%);
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--terracotta));
+            opacity: 0;
+            transition: opacity 0.35s;
         }
-        
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(26,26,46,0.08),
+                        0 8px 20px rgba(26,26,46,0.04);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            background: var(--cream);
+            border: 1px solid var(--sand);
+        }
+
+        .feature-card h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* ── About ── */
+        .about-section {
+            position: relative;
+            z-index: 1;
+            background: var(--ink);
+            color: var(--cream);
+            padding: 100px 40px;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(250,246,241,0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            pointer-events: none;
+        }
+
+        .about-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-inner h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+            line-height: 1.15;
+        }
+
+        .about-inner h2 em {
+            font-style: italic;
+            color: var(--teal);
+        }
+
+        .about-inner p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(250, 246, 241, 0.7);
+            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .about-inner p:last-of-type {
+            margin-bottom: 40px;
+        }
+
+        .about-cta {
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .about-cta:hover {
+            transform: scale(1.05);
+        }
+
+        .about-cta img {
+            height: 54px;
+            width: auto;
+        }
+
+        /* ── Footer ── */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 32px 40px;
+            background: var(--cream);
+            border-top: 1px solid var(--sand);
+        }
+
         footer p {
-            margin: 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 300;
         }
-        
+
+        footer a {
+            color: var(--teal-dark);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--terracotta);
+        }
+
+        /* ── Scroll reveal ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 768px) {
-            body {
-                padding-top: 140px;
+            nav {
+                padding: 14px 20px;
             }
-            
-            .header-title {
-                padding: 20px 20px 15px 20px;
-                gap: 15px;
+
+            .nav-name {
+                font-size: 1.25rem;
             }
-            
-            .app-icon {
-                width: 60px;
-                height: 60px;
+
+            .nav-cta {
+                padding: 8px 18px;
+                font-size: 0.82rem;
             }
-            
-            h1 {
-                font-size: 2em;
+
+            .hero {
+                flex-direction: column;
+                padding: 110px 24px 60px;
+                min-height: auto;
+                gap: 50px;
             }
-            
-            .tagline {
-                font-size: 1em;
+
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
             }
-            
-            .content-wrapper {
-                flex-direction: column-reverse;
-                gap: 40px;
-                margin: 40px 0;
+
+            .hero-eyebrow {
+                justify-content: center;
             }
-            
-            .images-column {
-                position: static;
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
             }
-            
-            .features {
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-devices {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .device-iphone {
+                right: -10px;
+                bottom: -20px;
+            }
+
+            .features-section {
+                padding: 60px 24px;
+            }
+
+            .features-header {
+                margin-bottom: 48px;
+            }
+
+            .features-grid {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
-            
-            .hero-images {
-                padding: 0 10px;
+
+            .feature-card {
+                padding: 28px 24px;
             }
-            
-            .main-image {
-                max-height: 450px;
+
+            .about-section {
+                padding: 60px 24px;
             }
-            
-            .overlay-image {
-                width: 35%;
-                max-height: 200px;
-                bottom: -15px;
-                right: 10px;
-            }
-            
-            main {
-                padding: 40px 20px;
-                margin: 10px;
-            }
-            
-            .features {
-                gap: 20px;
-            }
-            
-            .cta-button img {
-                height: 50px;
+
+            footer {
+                padding: 24px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="header-title">
-            <img src="icon.png" alt="Planiter Icon" class="app-icon">
-            <div class="title-text">
-                <h1>Planiter</h1>
-                <p class="tagline">No Frills Trip Planner</p>
-            </div>
-        </div>
-        
-        <a href="https://apps.apple.com/us/app/planiter-travel-planner-app/id6749773392" class="cta-button">
-          <img src="download-app-store.svg" alt="Download Plainter on the App Store">
+    <div class="dot-grid"></div>
+
+    <!-- Nav -->
+    <nav>
+        <a href="/" class="nav-brand">
+            <img src="icon.png" alt="Planiter" class="nav-icon">
+            <span class="nav-name">Planiter</span>
         </a>
-    </header>
-    
-    <div class="container">
-        <div class="content-wrapper">
-            <div class="features-column">
-                <section class="features">
-                    <article class="feature">
-                        <div class="feature-icon">🚫</div>
-                        <h2>No Account Required</h2>
-                        <p>Open and start planning immediately. No sign-ups, no forms, no hassle.</p>
-                    </article>
-                    
-                    <article class="feature">
-                        <div class="feature-icon">✈️</div>
-                        <h2>Works 100% Offline</h2>
-                        <p>Plan on the plane, use abroad without data. No internet needed, ever.</p>
-                    </article>
-                    
-                    <article class="feature">
-                        <div class="feature-icon">⚡</div>
-                        <h2>Fast & Reliable</h2>
-                        <p>Opens instantly. No lag, no crashes, no loading screens.</p>
-                    </article>
-                    
-                    <article class="feature">
-                        <div class="feature-icon">🎯</div>
-                        <h2>Simple Interface</h2>
-                        <p>Only what you need. Create trips and daily itineraries without the clutter.</p>
-                    </article>
-                    
-                    <article class="feature">
-                        <div class="feature-icon">🔒</div>
-                        <h2>Truly Private</h2>
-                        <p>Your trips stay on your device. Optional backup to your own iCloud Drive.</p>
-                    </article>
-                    
-                    <article class="feature">
-                        <div class="feature-icon">💚</div>
-                        <h2>Free Forever</h2>
-                        <p>No ads, no subscriptions, no paywalls. Completely free.</p>
-                    </article>
-                </section>
-            </div>
-            
-            <div class="images-column">
-                <div class="hero-images">
-                    <img src="ipad.png" alt="Planiter iPad App" class="main-image">
-                    <img src="iphone.png" alt="Planiter iPhone App" class="overlay-image">
-                </div>
+        <a href="https://apps.apple.com/us/app/planiter-travel-planner-app/id6749773392" class="nav-cta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            Download Free
+        </a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Free iOS App</div>
+            <h1 class="hero-title">Plan trips,<br><em>not headaches.</em></h1>
+            <p class="hero-subtitle">A trip planner that does one thing well. No account, no ads, no internet required. Just open it and go.</p>
+            <div class="hero-actions">
+                <a href="https://apps.apple.com/us/app/planiter-travel-planner-app/id6749773392" class="app-store-badge">
+                    <img src="download-app-store.svg" alt="Download Planiter on the App Store">
+                </a>
+                <span class="hero-hint">Free forever. No strings attached.</span>
             </div>
         </div>
-        
-        <section class="about">
-            <h2>Trip Planning Without the Bloat</h2>
-            <p>While other travel apps add endless features and complexity, Planiter does one thing well: helps you organize your trips without getting in the way.</p>
-            <p>Create trips with a title, destination, and dates. Add your daily itinerary with times and descriptions. That's it.</p>
-            <p>Simple travel planning done right.</p>
-        </section>
-    </div>
-    
+        <div class="hero-devices">
+            <img src="ipad.png" alt="Planiter on iPad" class="device-ipad">
+            <img src="iphone.png" alt="Planiter on iPhone" class="device-iphone">
+        </div>
+    </section>
+
+    <div class="section-divider"><hr></div>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="features-header reveal">
+            <h2>Everything you need. Nothing you don't.</h2>
+            <p>Built for travelers who value simplicity over feature bloat.</p>
+        </div>
+
+        <div class="features-grid">
+            <article class="feature-card reveal">
+                <div class="feature-icon">&#x1F6EB;</div>
+                <h3>Works 100% Offline</h3>
+                <p>Plan on the plane, use abroad without data. No internet connection needed, ever.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">&#x26A1;</div>
+                <h3>Instant Launch</h3>
+                <p>Opens immediately. No loading screens, no lag, no waiting around.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">&#x1F6AB;</div>
+                <h3>No Account Required</h3>
+                <p>Open and start planning. No sign-ups, no forms, no personal data collected.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">&#x1F512;</div>
+                <h3>Truly Private</h3>
+                <p>Your trips stay on your device. Optional backup to your own iCloud Drive.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">&#x1F3AF;</div>
+                <h3>Simple Interface</h3>
+                <p>Create trips with dates and destinations. Add daily itineraries. That's it.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">&#x1F49A;</div>
+                <h3>Free Forever</h3>
+                <p>No ads, no subscriptions, no paywalls. Completely free, no strings attached.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section">
+        <div class="about-inner reveal">
+            <h2>Trip planning<br><em>without the bloat.</em></h2>
+            <p>While other travel apps pile on features and complexity, Planiter does one thing well: helps you organize your trips without getting in the way.</p>
+            <p>Create trips with a title, destination, and dates. Add your daily itinerary with times and descriptions. Simple travel planning, done right.</p>
+            <a href="https://apps.apple.com/us/app/planiter-travel-planner-app/id6749773392" class="about-cta">
+                <img src="download-app-store.svg" alt="Download Planiter on the App Store">
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Fabio Mignogna. All rights reserved.</p>
+        <p>&copy; 2025 Fabio Mignogna. All rights reserved. &nbsp;|&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="support.html">Support</a></p>
     </footer>
+
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
 </body>
 </html>
