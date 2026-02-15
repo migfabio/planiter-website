@@ -126,13 +126,13 @@
         <header>
             <h1>Privacy Policy</h1>
             <div class="app-name">Planiter</div>
-            <p class="last-updated">Last Updated: October 11, 2025</p>
+            <p class="last-updated">Last Updated: February 15, 2026</p>
         </header>
 
         <main>
             <h2>Introduction</h2>
             <p>Planiter ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard information when you use our iOS mobile application.</p>
-            <p>Planiter is designed to be privacy-friendly. The app operates offline and does not require user accounts or authentication. We collect only minimal technical information necessary to improve app functionality and user experience.</p>
+            <p>Planiter is designed to be privacy-friendly. The app primarily operates offline and does not require you to create a personal account. When you use the optional collaboration feature, trip data is stored on Firebase servers so it can be shared with others. We collect only minimal technical information necessary to improve app functionality and user experience.</p>
 
             <h2>Information We Collect</h2>
             
@@ -202,6 +202,16 @@
                 <li>When you vote on feature requests through Sidetrack, information is collected according to <a href="https://roadmap.sidetrack.app/privacy" target="_blank" rel="noopener">Sidetrack's Privacy Policy</a></li>
             </ul>
 
+            <h3>Collaboration (Firebase)</h3>
+            <p>When you use the collaboration feature to share a trip with others:</p>
+            <ul>
+                <li>An anonymous account is automatically created on Firebase Authentication — no email, name, or personal information is required</li>
+                <li>Your trip data is stored on Firebase Firestore so it can be accessed by collaborators</li>
+                <li>Trip data stored on Firestore includes destinations, itinerary details, and any content you add to the shared trip</li>
+                <li>We do not link your anonymous account to any personal identity</li>
+                <li>If you do not use collaboration, your trip data remains entirely on your device</li>
+            </ul>
+
             <h3>Optional iCloud Backup</h3>
             <p>If you choose to enable iCloud backup:</p>
             <ul>
@@ -227,7 +237,7 @@
                 <li>Sell your information to third parties</li>
                 <li>Use your information for advertising purposes</li>
                 <li>Track you across other apps or websites</li>
-                <li>Create user profiles or accounts</li>
+                <li>Create personal user profiles or require you to register an account</li>
             </ul>
 
             <h2>Children's Privacy</h2>
@@ -252,6 +262,8 @@
                 <li><strong>Analytics data:</strong> Retained according to Google Analytics' default retention policies</li>
                 <li><strong>Crash reports:</strong> Retained according to Firebase Crashlytics' default retention policies</li>
                 <li><strong>Support messages (Crisp Chat):</strong> Retained for customer service purposes, duration varies based on necessity</li>
+                <li><strong>Collaboration data:</strong> Stored on Firebase Firestore for as long as the shared trip exists; deleted when the trip is removed by all collaborators</li>
+                <li><strong>Anonymous accounts:</strong> Firebase anonymous accounts are retained as long as the collaboration feature is in use</li>
                 <li><strong>iCloud backups:</strong> Controlled entirely by you and stored in your personal iCloud account</li>
             </ul>
 
@@ -260,7 +272,7 @@
             <ul>
                 <li><strong>Google Analytics</strong> - <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
                 <li><strong>Google Forms</strong> - <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
-                <li><strong>Firebase (Crashlytics, Firestore, Remote Config)</strong> - <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+                <li><strong>Firebase (Authentication, Crashlytics, Firestore, Remote Config)</strong> - <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
                 <li><strong>Crisp Chat</strong> - <a href="https://crisp.chat/en/privacy/" target="_blank" rel="noopener">Privacy Policy</a></li>
                 <li><strong>Roadmap Sidetrack</strong> - <a href="https://roadmap.sidetrack.app/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
                 <li><strong>Apple iCloud</strong> (optional) - <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a></li>
@@ -280,6 +292,9 @@
             
             <p><strong>Analytics Opt-Out:</strong><br>
             Since our analytics collection is minimal and anonymous, we do not provide an opt-out mechanism within the app. However, you can use iOS settings to limit ad tracking, which may affect some analytics collection.</p>
+
+            <p><strong>Collaboration Data:</strong><br>
+            You choose whether to share a trip. If you stop sharing, the trip data is removed from Firebase servers. You can request deletion of your anonymous account by contacting us.</p>
 
             <p><strong>iCloud Backup:</strong><br>
             You can enable or disable iCloud backup at any time through the app settings.</p>
