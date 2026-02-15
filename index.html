@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Planiter - No frills trip planner. Free, offline travel planning app. No account required, no ads, works 100% offline. Simple itinerary planning for iOS.">
-    <meta name="keywords" content="trip planner, travel planner, offline travel app, free trip planner, itinerary planner, travel itinerary, simple travel app, no account travel planner">
+    <meta name="description" content="Planiter - No frills trip planner. Free travel planning app for iOS. Plan offline or collaborate in real time. No account required, no ads.">
+    <meta name="keywords" content="trip planner, travel planner, offline travel app, free trip planner, itinerary planner, travel itinerary, simple travel app, no account travel planner, collaborative trip planner, shared itinerary, plan trip together, real-time collaboration">
     <meta property="og:title" content="Planiter - No Frills Trip Planner">
-    <meta property="og:description" content="Simple travel planning without the bloat. Free, offline, and no account required.">
+    <meta property="og:description" content="Simple travel planning without the bloat. Plan solo offline or collaborate in real time. Free, no account required.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Planiter - No Frills Trip Planner | Free Offline Travel App</title>
+    <title>Planiter - Trip Planner | Free Offline & Collaborative Travel App</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -349,6 +349,63 @@
             font-weight: 300;
         }
 
+        /* ── Collaborate ── */
+        .collab-section {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, var(--cream) 0%, #EFF9FB 50%, var(--cream) 100%);
+            padding: 100px 40px;
+            overflow: hidden;
+        }
+
+        .collab-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .collab-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--teal-dark);
+            background: rgba(48, 176, 199, 0.1);
+            border: 1px solid rgba(48, 176, 199, 0.2);
+            padding: 4px 14px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+
+        .collab-inner h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            line-height: 1.15;
+        }
+
+        .collab-inner h2 em {
+            font-style: italic;
+            color: var(--teal-dark);
+        }
+
+        .collab-inner p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--muted);
+            font-weight: 300;
+            margin-bottom: 16px;
+        }
+
+        .collab-note {
+            font-size: 0.92rem;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
         /* ── About ── */
         .about-section {
             position: relative;
@@ -539,6 +596,10 @@
                 padding: 28px 24px;
             }
 
+            .collab-section {
+                padding: 60px 24px;
+            }
+
             .about-section {
                 padding: 60px 24px;
             }
@@ -569,7 +630,7 @@
         <div class="hero-content">
             <div class="hero-eyebrow">Free iOS App</div>
             <h1 class="hero-title">Plan trips,<br><em>not headaches.</em></h1>
-            <p class="hero-subtitle">A simple day-by-day itinerary planner. No account, no ads, no internet required. Just open it and start planning.</p>
+            <p class="hero-subtitle">A simple day-by-day itinerary planner. No account, no ads, no fuss. Plan offline or collaborate with others in real time.</p>
             <div class="hero-actions">
                 <a href="https://apps.apple.com/app/id6749773392" class="app-store-badge">
                     <img src="download-app-store.svg" alt="Download Planiter on the App Store">
@@ -596,7 +657,7 @@
             <article class="feature-card reveal">
                 <div class="feature-icon">&#x1F6EB;</div>
                 <h3>Works 100% Offline</h3>
-                <p>Plan on the plane, use abroad without data. No internet connection needed, ever.</p>
+                <p>Plan on the plane, use abroad without data. Your itinerary is always available — no internet needed for solo planning.</p>
             </article>
 
             <article class="feature-card reveal">
@@ -625,9 +686,21 @@
 
             <article class="feature-card reveal">
                 <div class="feature-icon">&#x1F49A;</div>
-                <h3>Free Forever</h3>
-                <p>Every feature, always available, at zero cost. No ads, no subscriptions, no paywalls.</p>
+                <h3>Free to Plan</h3>
+                <p>Trip planning costs nothing — no ads, no subscriptions. The core tools you need are free, always.</p>
             </article>
+        </div>
+    </section>
+
+    <div class="section-divider"><hr></div>
+
+    <!-- Collaborate -->
+    <section class="collab-section">
+        <div class="collab-inner reveal">
+            <div class="collab-badge">New</div>
+            <h2>Plan together,<br><em>from anywhere.</em></h2>
+            <p>Share a trip with friends or travel partners and build your itinerary together in real time. No account needed for anyone — just send a link and start collaborating.</p>
+            <p class="collab-note">Solo planning still works fully offline. Internet is only used when you choose to share.</p>
         </div>
     </section>
 
@@ -636,7 +709,7 @@
         <div class="about-inner reveal">
             <h2>Trip planning<br><em>without the bloat.</em></h2>
             <p>Built by a solo developer who got tired of travel apps that demand accounts, push notifications, and premium upgrades before you can plan a weekend trip. Planiter strips all that away.</p>
-            <p>Create trips with a title, destination, and dates. Add your daily itinerary with times and descriptions. That's the whole app — and that's the point.</p>
+            <p>Create trips with a title, destination, and dates. Add your daily itinerary. Invite others to plan with you. Simple tools, nothing extra — that's the point.</p>
             <a href="https://apps.apple.com/app/id6749773392" class="about-cta">
                 <img src="download-app-store.svg" alt="Download Planiter on the App Store">
             </a>
